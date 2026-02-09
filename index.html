@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLUE SAPPHIRE FITNESS | Lucknow's Elite 24/7 Gym</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --sapphire: #0047AB;
+            --electric: #007FFF;
+            --gold: #FFD700;
+            --bg-dark: #010409;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-dark); color: #fff; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: rgba(1, 4, 9, 0.85); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-area img { height: 45px; border-radius: 50%; border: 2px solid var(--sapphire); }
+        .logo-area span { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: 2px; }
+
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { color: #fff; text-decoration: none; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; transition: 0.3s; }
+        .nav-links a:hover { color: var(--electric); text-shadow: 0 0 8px var(--electric); }
+
+        /* 3D Hero Section */
+        .hero {
+            height: 100vh; width: 100%;
+            background: linear-gradient(rgba(1, 4, 9, 0.7), rgba(1, 4, 9, 0.9)), url('https://img.sanishtech.com/u/719437a058e6c3fd983364d3427eeca8.webp');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative;
+        }
+        .hero h1 {
+            font-family: 'Syncopate', sans-serif; font-size: 5vw; line-height: 1.1;
+            text-transform: uppercase; margin-bottom: 20px; animation: fadeInUp 1s ease;
+        }
+        .hero h1 span { color: var(--electric); text-shadow: 0 0 30px var(--sapphire); }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin-bottom: 35px; color: #a1a1aa; animation: fadeInUp 1.2s ease; }
+
+        /* 3D Button */
+        .btn-sapphire {
+            padding: 16px 40px; background: var(--sapphire); color: #fff;
+            text-decoration: none; font-weight: 900; border-radius: 4px;
+            text-transform: uppercase; letter-spacing: 2px;
+            transition: 0.4s; border: none; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 71, 171, 0.3), inset 0 -4px 0 rgba(0,0,0,0.2);
+        }
+        .btn-sapphire:hover { transform: translateY(-3px); box-shadow: 0 15px 30px var(--sapphire); background: var(--electric); }
+
+        /* Sections Styling */
+        .section { padding: 100px 8%; text-align: center; }
+        .title-glow { font-family: 'Syncopate', sans-serif; font-size: 2.2rem; margin-bottom: 60px; color: #fff; position: relative; }
+        .title-glow::after { content: ''; width: 80px; height: 4px; background: var(--electric); position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); border-radius: 10px; }
+
+        /* 3D Cards */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .glass-card {
+            background: var(--glass); padding: 40px; border-radius: 20px;
+            border: 1px solid var(--glass-border); transition: 0.5s;
+            backdrop-filter: blur(10px); cursor: pointer;
+        }
+        .glass-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            background: rgba(0, 127, 255, 0.08);
+            border-color: var(--electric);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .glass-card i { font-size: 3rem; color: var(--electric); margin-bottom: 20px; }
+
+        /* 3D Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .gallery-item {
+            height: 350px; border-radius: 15px; overflow: hidden;
+            border: 2px solid var(--glass-border); transition: 0.4s;
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .gallery-item:hover { transform: scale(1.05); border-color: var(--electric); box-shadow: 0 0 30px var(--sapphire); }
+        .gallery-item:hover img { transform: scale(1.15); filter: brightness(1.2); }
+
+        /* Pricing Table */
+        .price-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            padding: 50px 30px; border-radius: 25px; border: 1px solid var(--glass-border);
+            position: relative; overflow: hidden;
+        }
+        .price-card.featured { border: 2px solid var(--electric); background: rgba(0, 71, 171, 0.1); transform: scale(1.05); }
+        .price-card h3 { font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 10px; }
+        .price-card .price { font-size: 3rem; font-weight: 900; margin: 25px 0; color: var(--electric); }
+        .price-card ul { list-style: none; text-align: left; margin-bottom: 30px; opacity: 0.8; }
+        .price-card ul li { margin-bottom: 12px; font-size: 0.9rem; }
+        .price-card ul li i { color: var(--gold); margin-right: 10px; }
+
+        /* Contact & Map */
+        .contact-wrap {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px; text-align: left;
+            background: var(--glass); padding: 50px; border-radius: 30px; border: 1px solid var(--glass-border);
+        }
+        input, textarea {
+            width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+            padding: 15px; border-radius: 8px; color: #fff; margin-bottom: 15px; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: var(--electric); box-shadow: 0 0 10px var(--electric); }
+
+        /* Floating WhatsApp Icon */
+        .whatsapp-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25D366; width: 65px; height: 65px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 35px; color: #fff; text-decoration: none;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); z-index: 2000;
+            transition: 0.3s;
+        }
+        .whatsapp-btn:hover { transform: scale(1.1) rotate(10deg); }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer { padding: 60px 5%; text-align: center; border-top: 1px solid var(--glass-border); background: #000; }
+        .social-icons a { color: #fff; font-size: 1.8rem; margin: 0 15px; transition: 0.3s; }
+        .social-icons a:hover { color: var(--electric); transform: translateY(-5px); }
+
+        @media (max-width: 900px) {
+            .contact-wrap { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+            nav .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/919118883522" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo-area">
+            <img src="https://img.sanishtech.com/u/d945d0ee84f40378e357616c50eb9df1.jpg" alt="Blue Sapphire Logo">
+            <span>BLUE SAPPHIRE</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Facility</a></li>
+            <li><a href="#pricing">Memberships</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <h1>PUT ALL <br><span>EXCUSES</span> ASIDE</h1>
+        <p>Experience Lucknow's premier 24/7 fitness destination. Science-backed training in a luxury sapphire environment.</p>
+        <div style="display: flex; gap: 20px;">
+            <a href="#pricing" class="btn-sapphire">View Plans</a>
+            <a href="https://www.instagram.com/bluesapphirefitnessutm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-sapphire" style="background: transparent; border: 2px solid var(--electric);">Instagram</a>
+        </div>
+    </header>
+
+    <!-- Services -->
+    <section class="section" id="services">
+        <h2 class="title-glow">OUR SPECIALTIES</h2>
+        <div class="grid-container">
+            <div class="glass-card">
+                <i class="fas fa-leaf"></i>
+                <h3>GREEN ZONE CARDIO</h3>
+                <p>Lucknow's first oxygen-rich cardio zone featuring living green walls and Turbuster technology.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-dumbbell"></i>
+                <h3>POWER LIFTING</h3>
+                <p>Professional strength zone equipped with premium racks and free weights for maximum performance.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-clock"></i>
+                <h3>24/7 ACCESS</h3>
+                <p>Train on your schedule. We never close, providing elite fitness around the clock.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Facility Gallery -->
+    <section class="section" id="gallery" style="background: rgba(0,0,0,0.3);">
+        <h2 class="title-glow">THE FACILITY</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://img.sanishtech.com/u/812e7a7cfd3b03432e5ae4f56cf1ba63.webp" alt="Power Area"></div>
+            <div class="gallery-item"><img src="https://img.sanishtech.com/u/d891520f02906c649ed2ed2c00eb446b.png" alt="Zumba Studio"></div>
+            <div class="gallery-item"><img src="https://img.sanishtech.com/u/f30baa58aaa3413f0856a9e1709b44d0.png" alt="Cardio View"></div>
+            <div class="gallery-item"><img src="https://img.sanishtech.com/u/6e104c8f86b1ceb1c5193da290865b9a.png" alt="Yoga Zone"></div>
+            <div class="gallery-item"><img src="https://img.sanishtech.com/u/6bca3cec631836de511538ccf9a6615d.png" alt="Spinning"></div>
+            <div class="gallery-item"><img src="https://img.sanishtech.com/u/84f3a98b787a397ea4ebe024e359b7c3.png" alt="Green Wall"></div>
+        </div>
+    </section>
+
+    <!-- Memberships -->
+    <section class="section" id="pricing">
+        <h2 class="title-glow">MEMBERSHIP PLANS</h2>
+        <div class="grid-container">
+            <div class="price-card">
+                <h3>MONTHLY</h3>
+                <div class="price">₹2,500</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> 24/7 Gym Access</li>
+                    <li><i class="fas fa-check"></i> Locker Facility</li>
+                    <li><i class="fas fa-check"></i> General Training</li>
+                </ul>
+                <a href="https://wa.me/919118883522" class="btn-sapphire">Select Plan</a>
+            </div>
+            <div class="price-card featured">
+                <h3>ANNUAL ELITE</h3>
+                <div class="price">₹15,000</div>
+                <ul>
+                    <li><i class="fas fa-star"></i> <b>FREE</b> Personal Training</li>
+                    <li><i class="fas fa-star"></i> All Zumba & Yoga Classes</li>
+                    <li><i class="fas fa-star"></i> Diet & Workout Plan</li>
+                </ul>
+                <a href="https://wa.me/919118883522" class="btn-sapphire" style="background: var(--gold); color: #000;">Join Yearly</a>
+            </div>
+            <div class="price-card">
+                <h3>QUARTERLY</h3>
+                <div class="price">₹6,500</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> 3 Months Access</li>
+                    <li><i class="fas fa-check"></i> Green Cardio Zone</li>
+                    <li><i class="fas fa-check"></i> Body Assessment</li>
+                </ul>
+                <a href="https://wa.me/919118883522" class="btn-sapphire">Select Plan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section class="section" id="contact">
+        <div class="contact-wrap">
+            <div>
+                <h2 style="font-family: 'Syncopate'; margin-bottom: 20px;">CONTACT US</h2>
+                <p style="margin-bottom: 30px; opacity: 0.7;">Book your free trial session today. Our experts are ready to transform you.</p>
+                <form action="#">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="tel" placeholder="Mobile Number" required>
+                    <textarea rows="4" placeholder="Your Fitness Goal"></textarea>
+                    <button type="submit" class="btn-sapphire" style="width: 100%;">Send Message</button>
+                </form>
+                <div style="margin-top: 40px; font-size: 0.9rem; line-height: 1.8;">
+                    <p><i class="fas fa-map-marker-alt" style="color:var(--electric)"></i> 2/139, Vijay Khand, Ujariyaon, Vijay Khand 2, Gomti Nagar, Lucknow, UP 226010</p>
+                    <p><i class="fas fa-phone" style="color:var(--electric)"></i> +91 9118883522</p>
+                </div>
+            </div>
+            <div style="border-radius: 20px; overflow: hidden; min-height: 400px; border: 1px solid var(--glass-border);">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.547141369796!2d80.99446417534444!3d26.85437897668212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399be2e3077e6857%3A0xc4864b22c7137f62!2sVijay%20Khand%2C%20Gomti%20Nagar%2C%20Lucknow!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo-area" style="justify-content: center; margin-bottom: 25px;">
+            <img src="https://img.sanishtech.com/u/d945d0ee84f40378e357616c50eb9df1.jpg" alt="Logo">
+            <span>BLUE SAPPHIRE</span>
+        </div>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/bluesapphirefitnessutm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p style="margin-top: 30px; opacity: 0.3; font-size: 0.8rem;">&copy; 2024 Blue Sapphire Fitness Gomti Nagar. Crafted for Excellence.</p>
+    </footer>
+
+</body>
+</html>
